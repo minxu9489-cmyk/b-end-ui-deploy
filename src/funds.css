@@ -1,0 +1,52 @@
+.fund{color:white;background:linear-gradient(155deg,#2056e2 20%,#4173ee 70%,#608bff);padding:9px 18px 27px;border-radius:20px 20px 0 0;font-size:12px;position:relative}
+.fund img{position:absolute;width:min(24%,85px);right:16px;top:41px;pointer-events:none}
+.caption,.cash,.line{display:flex;align-items:center;justify-content:space-between;min-height:38px}
+.caption button:last-child{margin-left:auto}
+.privacy{position:relative;padding:10px;--size:16px;color:#c6dcff;transition:scale .1s}
+.privacy:active{scale:.92}
+.off:after{content:'';position:absolute;inset:48% 26%;background:currentColor;transform:rotate(45deg)}
+.sum,.sub,.failure,.skeleton{display:block;line-height:42px;height:42px;font:bold 32px/42px Arial;animation:appear .18s}
+.sub{font-size:21px;height:29px;line-height:29px}
+.failure{font-size:16px}
+.skeleton{width:58%;background:linear-gradient(110deg,#ffffff24,#ffffff60,#ffffff24);border-radius:10px}
+.cash{margin:19px 0 10px}
+.cash button{color:var(--blue);background:white;padding:7px 20px;border-radius:18px;font-weight:600}
+.fold,.progress{width:100%;height:38px;border-top:1px solid #ffffff40}
+.fold span{display:inline-block;transition:transform .2s}
+.fold[aria-expanded=true] span{transform:rotate(180deg)}
+.breakdown{display:grid;grid-template-rows:0fr;opacity:0;transition:all .18s}
+.breakdown.open{grid-template-rows:1fr;opacity:1;transition:all .25s cubic-bezier(.16,1,.3,1)}
+.breakdown>div{overflow:hidden}
+.breakdown button,.link{min-height:38px}
+.list small{margin-left:auto;color:var(--blue)}
+.list small+i{margin-left:0}
+.list button:active{background:#eef3ff}
+body.private main,body.private dialog{visibility:hidden}
+.finance{background:white;padding:20px;animation:slide .3s}
+.finance small{color:#687489}
+.finance input{font:600 26px Arial;color:#182441}
+.finance select{font:inherit;border:none;color:var(--blue);background:white}
+.finance button.line{width:100%;border-bottom:1px solid #edf1fa;min-height:54px;text-align:left}
+.finance p,dialog p{line-height:1.7}
+.link{color:var(--blue);display:block}
+[role=alert]{color:#bc3434}
+.primary{display:block;background:var(--blue);color:white;padding:13px;border-radius:14px;width:100%;margin:14px auto}
+button:disabled{opacity:.55;cursor:default}
+dialog{border:0;padding:0;width:min(100%,430px);max-width:none;margin:auto auto 0;border-radius:24px 24px 0 0}
+dialog section{padding:16px 22px max(28px,env(safe-area-inset-bottom))}
+dialog section:before{content:'';display:block;margin:auto;width:36px;height:4px;background:#dce1ec;border-radius:4px}
+dialog::backdrop{background:#08193966;animation:appear .2s}
+body:has(dialog[open]){overflow:hidden}
+.close{float:right;font-size:22px;width:40px;height:40px}
+.sheet-enter-active,.sheet-leave-active{transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.sheet-enter-from,.sheet-leave-to{transform:translateY(100%)}
+@keyframes slide{from{transform:translateX(14px);opacity:0}}
+@keyframes appear{from{opacity:0}}
+@media(max-width:355px){.sum{font-size:27px}.fund{padding-inline:14px}.cash button{padding-inline:12px}.finance{padding:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scale:1!important}}
+.fund{padding-block:6px 23px}
+.fund img{top:35px}
+.cash{margin:15px 0 5px}
+.wallet:has(.fund)+.list{margin-top:14px}
+.wallet:has(.fund) .quick{height:94px}
+@media(max-width:355px){.fund img{top:34px;width:22%}}
